@@ -19,8 +19,8 @@ if (!fs.existsSync(UPLOAD_DIR)) {
 
 // === Потоки трансформации для CSV обработки (из предыдущего примера) ===
 
-// Поток трансформации для фильтрации и модификации CSV данных
-const filterTransform = new Transform({
+// Функция для создания нового потока трансформации для фильтрации
+const createFilterTransform = () => new Transform({
   objectMode: true,
   transform(row, encoding, callback) {
     // В этом примере, если есть поле 'age' и оно больше 18
@@ -54,7 +54,18 @@ const server = http.createServer((req, res) => {
       res.end(data);
     });
   }
-  // 2. Обработка загрузки файла
+  // 2. Обслуживание script.js
+  else if (req.method === 'GET' && req.url === '/script.js') {
+    fs.readFile(path.join(__dirname, 'script.js'), (err, data) => {
+      if (err) {
+        res.writeHead(500, { 'Content-Type': 'text/plain' });
+        return res.end('Error loading script.js');
+      }
+      res.writeHead(200, { 'Content-Type': 'application/javascript' });
+      res.end(data);
+    });
+  }
+  // 3. Обработка загрузки файла
   else if (req.method === 'POST' && req.url === '/upload') {
     const form = formidable({
       uploadDir: UPLOAD_DIR, // Временное расположение для загруженных файлов
@@ -97,6 +108,7 @@ const server = http.createServer((req, res) => {
       // --- Начинаем потоковую обработку загруженного CSV файла ---
       const processedResults = []; // Массив для сбора обработанных данных
       const resultsStream = resultsCollector(processedResults);
+      const filterTransform = createFilterTransform();
 
       fs.createReadStream(uploadedFilePath)
         .pipe(csv())
@@ -130,7 +142,7 @@ const server = http.createServer((req, res) => {
         });
     });
   }
-  // 3. 404 Not Found для других запросов
+  // 4. 404 Not Found для других запросов
   else {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     res.end('Not Found');
@@ -141,4 +153,5 @@ server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}/`);
   console.log(`Uploads directory: ${UPLOAD_DIR}`);
 });
+
 
