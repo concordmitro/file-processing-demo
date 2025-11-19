@@ -1,0 +1,13 @@
+# Node.js
+node_modules/
+npm-debug.log
+*.log
+
+# Uploads directory
+
+
+# Optional: Environment variables (if you ever add them)
+.env
+
+# Optional: OS generated files
+.DS_Store

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV File Upload and Process</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input[type="file"] { margin-bottom: 15px; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #response pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; max-height: 400px; overflow-y: auto; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Upload and Process CSV</h1>
+        <form id="uploadForm" enctype="multipart/form-data" method="POST">
+            <label for="csvFile">Select a CSV file:</label><br>
+            <input type="file" id="csvFile" name="csvFile" accept=".csv"><br>
+            <button type="submit">Upload and Process</button>
+        </form>
+
+        <h2>Processing Results:</h2>
+        <div id="response">
+            <p>Upload a CSV file to see the processed data here.</p>
+        </div>
+    </div>
+
+    <script src="/script.js">
+
+    </script>
+</body>
+</html>
